@@ -5,7 +5,10 @@ import java.util.Arrays;
 import net.javaguids.hbea.exceptions.InvalidInputLengthException;
 
 public final class BasicMessageProcessor implements MessageProcessor {
-    // Normalizes plain text into fixed-size blocks and removes trailing padding after decrypting.
+    // Message processing responsibilities:
+    // - guarantee every plaintext is at least one 32-byte block,
+    // - pad with spaces so the cipher can process whole blocks,
+    // - strip the padding after decryption to reconstruct the original string.
     private final int blockSize;
 
     public BasicMessageProcessor(int blockSize) {

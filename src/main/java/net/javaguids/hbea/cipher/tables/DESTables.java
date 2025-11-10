@@ -1,7 +1,8 @@
 package net.javaguids.hbea.cipher.tables;
 
 public final class DESTables {
-    // Provides the DES-style lookup tables needed for IP, expansion, substitution, permutation, and FP.
+    // Lookup tables copied from the assignment handout.
+    // They drive every permutation step inside HybridBlockCipher (IP -> expansion -> S-Boxes -> P -> FP).
     private DESTables() {
     }
 

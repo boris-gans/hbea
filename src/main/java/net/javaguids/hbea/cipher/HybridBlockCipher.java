@@ -7,7 +7,17 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 
 public final class HybridBlockCipher extends AbstractBlockCipher {
-    // Implements a DES-inspired Feistel cipher that applies IP, E-box, S-box, P-box, and FP tables each round.
+    /*
+     * Encryption/decryption pipeline per 64-bit segment:
+     * 1) Initial Permutation (IP) scrambles incoming bits for diffusion.
+     * 2) Feistel rounds:
+     *      - Expansion table (E-box) turns 32-bit half into 48 bits.
+     *      - Round subkey XOR injects key material.
+     *      - Eight S-Boxes introduce non-linearity (6 bits -> 4 bits each).
+     *      - Permutation (P-box) reorders the round output before mixing with the other half.
+     * 3) Final Permutation (FP) inverts IP after the last round.
+     * 4) Repeat for each 8-byte slice inside the outer 32-byte block.
+     */
     private static final int SEGMENT_BITS = 64;
     private static final int SEGMENT_BYTES = SEGMENT_BITS / 8;
     private static final int HALF_BITS = SEGMENT_BITS / 2;

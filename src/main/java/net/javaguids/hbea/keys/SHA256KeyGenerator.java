@@ -5,7 +5,9 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
 public final class SHA256KeyGenerator implements KeyGenerator {
-    // Generates a 256-bit master key and simple round keys using SHA-256 digest output.
+    // Key generation flow:
+    // 1) hash the seed with SHA-256 (deterministic 256-bit master key),
+    // 2) slice/mix bytes into eight 48-bit round keys so the expansion table has full-width material to XOR.
     private static final int ROUND_KEY_BYTES = 6;
     private static final int TOTAL_ROUND_KEYS = 8;
 
